@@ -1,0 +1,17 @@
+name: network_main_system
+services:
+  admin:
+    build:
+      context: ./admin
+      dockerfile: dockerfile
+    container_name: admin
+    ports:
+      - "8126:80"
+
+  client:
+    build:
+      context: ./client
+      dockerfile: dockerfile
+    container_name: client
+    ports:
+      - "8126:80"
