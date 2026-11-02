@@ -14,4 +14,4 @@ services:
       dockerfile: dockerfile
     container_name: client
     ports:
-      - "8126:80"
+      - "8127:80"
