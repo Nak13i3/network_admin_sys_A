@@ -4,7 +4,7 @@ services:
     build:
       context: ./admin
       Dockerfile: Dockerfile
-    container_name: admin
+    container_name: deth_rathanak_admin
     ports:
       - "8126:80"
 
@@ -12,6 +12,6 @@ services:
     build:
       context: ./client
       Dockerfile: Dockerfile
-    container_name: client
+    container_name: deth_rathanak_client
     ports:
       - "8127:80"
