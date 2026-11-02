@@ -1,4 +1,4 @@
-name: network_main_system
+name: deth_rathanak
 services:
   admin:
     build:
