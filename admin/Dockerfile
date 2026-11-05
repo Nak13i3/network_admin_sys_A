@@ -1,9 +1,16 @@
+FROM ghcr.io/cirruslabs/flutter:3.38.7 AS build
+
+WORKDIR /app
+
+COPY pubspec.yaml pubspec.lock ./
+RUN flutter pub get
+
+COPY . .
+RUN flutter build web --release
+
 FROM nginx:stable-alpine
 
-
-RUN rm -rf /usr/share/nginx/html/*
-
-COPY ./build/web /usr/share/nginx/html
+COPY --from=build /app/build/web /usr/share/nginx/html
 
 EXPOSE 80
 
