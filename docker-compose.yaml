@@ -15,3 +15,10 @@ services:
     container_name: client_e20221270
     ports:
       - "8127:80"
+  fastapi:
+      build:
+        context: .
+        dockerfile: fastapi/Dockerfile
+      container_name: fastapi_e20221270
+      ports:
+      - "8128:80"
