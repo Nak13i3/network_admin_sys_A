@@ -21,4 +21,4 @@ services:
         dockerfile: fastapi/Dockerfile
       container_name: fastapi_e20221270
       ports:
-      - "8128:80"
+      - "8128:8000"
