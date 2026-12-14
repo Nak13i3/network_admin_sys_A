@@ -22,6 +22,11 @@ services:
     container_name: fastapi_e20221270
     ports:
       - "8128:8000"
+    environment:
+      MONGO_URL: mongodb://admin:${MONGO_PASSWORD}@mongodb:27017
+    depends_on:
+      - mongodb
+
 
 
   mongodb:

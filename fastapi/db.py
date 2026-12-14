@@ -1,13 +1,8 @@
+import os
 from bson import ObjectId
 from pymongo import MongoClient
 
-PROTOCOL = "mongodb"
-USERNAME = "admin"
-PASSWORD = "adminadmin"
-HOST = "localhost"
-PORT = 27017
-
-client = MongoClient(f"{PROTOCOL}://{USERNAME}:{PASSWORD}@{HOST}:{PORT}")
+client = MongoClient(os.getenv("MONGO_URL"))
 db = client["rathanak_database"]
 
 def create_collection(name: str):
@@ -50,9 +45,5 @@ def update_user(id, username, password):
 
 
 if __name__ == "__main__":
-    # create_collection("user")
-    # create_user("abc", "abc")
-    # read_user()
-    # delete_user("6b1f93b98cdf2cd5c8e63776")
-    update_user("6b1f9648d0aa705939ad4cff", "xyz", "xyz")
+    create_collection("user")
     print(db.list_collection_names())
