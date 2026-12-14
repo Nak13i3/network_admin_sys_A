@@ -1,2 +1,3 @@
-FROM mongo:8
-COPY init.js /docker-entrypoint-initdb.d/
+FROM mongo:8.0
+
+EXPOSE 27017 
