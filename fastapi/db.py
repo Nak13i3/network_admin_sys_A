@@ -1,6 +1,6 @@
 import os
 from bson import ObjectId
-from pymongo import AsyncMongoClient
+from pymongo import MongoClient
 
 PROTOCOL = "mongodb"
 USERNAME = "admin"
@@ -9,62 +9,40 @@ HOST = "localhost"
 PORT = 8129
 DATABASE = "rathanak_database"
 
-MONGO_URL = os.getenv("MONGO_URL", f"{PROTOCOL}://{USERNAME}:{PASSWORD}@{HOST}:{PORT}")
+client = MongoClient(f"{PROTOCOL}://{USERNAME}:{PASSWORD}@{HOST}:{PORT}")
+db = client[DATABASE]
 
 # create collection
-async def create_collection():
-    conn = AsyncMongoClient(MONGO_URL)
-    try:
-        if "users" not in await conn[DATABASE].list_collection_names():
-            await conn[DATABASE].create_collection("users")
-    finally:
-        await conn.close()
+def create_collection(name: str):
+    if name not in db.list_collection_names():
+        db.create_collection(name)
+
+def create_user(username: str, password: str):
+    db["users"].insert_one({"username": username, "password": password})
+    print("created")
 
 
-async def create_user(username, password):
-    conn = AsyncMongoClient(MONGO_URL)
-    try:
-        await conn[DATABASE]["users"].insert_one(
-            {"username": username, "password": password})
-    finally:
-        await conn.close()
+def read_user():
+    result = []
+    for doc in db["users"].find():
+        result.append(doc)
+    print("readed")
+    return result
 
+def update_user(id, username, password):
+    db["users"].update_one(
+        {"_id": ObjectId(id)},
+        {"$set": {"username": username, "password": password}})
+    print("updated")
 
-async def read_user():
-    conn = AsyncMongoClient(MONGO_URL)
-    try:
-        result = await conn[DATABASE]["users"].find().to_list()
-        for doc in result:
-            doc["_id"] = str(doc["_id"])
-        print(result)
-        return result
-    finally:
-        await conn.close()
-
-
-async def update_user(id, username, password):
-    conn = AsyncMongoClient(MONGO_URL)
-    try:
-        await conn[DATABASE]["users"].update_one(
-            {"_id": ObjectId(id)},
-            {"$set": {"username": username, "password": password}})
-    finally:
-        await conn.close()
-
-
-async def delete_user(id):
-    conn = AsyncMongoClient(MONGO_URL)
-    try:
-        await conn[DATABASE]["users"].delete_one({"_id": ObjectId(id)})
-    finally:
-        await conn.close()
+def delete_user(id):
+    db["users"].delete_one({"_id": ObjectId(id)})
+    print("deleted")
 
 if __name__ == "__main__":
-    import asyncio
-    # asyncio.run(create_collection())
-    # asyncio.run(create_user("aaaaaa", "aaaaaa"))
-    # asyncio.run(create_user("bbbbbb", "bbbbbb"))
-    asyncio.run(read_user())
-    # asyncio.run(delete_user("paste_id_here"))
-    # asyncio.run(update_user("paste_id_here", "zzzzzz", "zzzzzz"))
-    print("success")
+    # create_collection("users")
+    # create_user("rathanak", "adminadmin")
+    # read_user()
+    # delete_user("64a7f8c9f1e4b2c3d4e5f6a7")
+    # update_user("64a7f8c9f1e4b2c3d4e5f6a7", "new_username", "new_password")
+    print(db.list_collection_names())

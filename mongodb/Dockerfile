@@ -1,3 +1,3 @@
-FROM mongo:8
+FROM mongo:8.0
 
 EXPOSE 27017 
