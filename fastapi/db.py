@@ -40,7 +40,7 @@ def delete_user(id):
     print("deleted")
 
 if __name__ == "__main__":
-    # create_collection("users")
+    create_collection("users")
     # create_user("rathanak", "adminadmin")
     # read_user()
     # delete_user("64a7f8c9f1e4b2c3d4e5f6a7")
